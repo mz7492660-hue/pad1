@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#080B12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ZERO WEB OS</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="styles.css">
+<style id="accentStyle"></style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">ZERO<span>WEB OS</span></div>
+  <div class="sys">
+    <span id="sysDate"></span><span id="sysClock" class="clk"></span><span id="sysBatt"></span><span id="sysNet"></span>
+    <button class="ico" data-go="settings" aria-label="الإعدادات">&#9881;</button>
+  </div>
+</header>
+<div class="toast" id="toast"></div>
+<main>
+
+<section class="view on" id="v-home">
+  <div class="grid">
+    <div class="card"><h3>الساعة</h3><div class="big" id="bigClock"></div><div class="muted" id="bigDate"></div></div>
+    <div class="card"><h3>اليوم</h3><div id="wCal"></div></div>
+    <div class="card"><h3>المهام اليومية</h3><div id="wTasks"></div></div>
+    <div class="card"><h3>الملاحظات</h3><div id="wNotes"></div></div>
+    <div class="card"><h3>الإحصائيات</h3><div id="wStats" class="small"></div></div>
+    <div class="card"><h3>معلومات النظام</h3><div id="wSys" class="small"></div></div>
+  </div>
+  <h3 class="sec">التطبيقات</h3>
+  <div class="apps">
+    <button class="app" data-go="tasks"><i class="ac">&#10004;</i>المهام</button>
+    <button class="app" data-go="notes"><i class="ac">&#9998;</i>الملاحظات</button>
+    <button class="app" data-go="calc"><i class="ac">&#177;</i>الحاسبة</button>
+    <button class="app" data-go="cal"><i class="ac">&#9638;</i>التقويم</button>
+    <button class="app" data-go="browser"><i class="ac">&#9678;</i>المتصفح</button>
+    <button class="app" data-go="files"><i class="ac">&#9636;</i>الملفات</button>
+    <button class="app" data-go="settings"><i class="ac">&#9881;</i>الإعدادات</button>
+    <button class="app" data-go="about"><i class="ac">&#9432;</i>عن ZERO</button>
+  </div>
+</section>
+
+<section class="view" id="v-tasks">
+  <div class="bar"><button class="btn ghost" data-go="home">رجوع</button><h2>المهام</h2></div>
+  <div class="prog"><div id="pBar" class="ab"></div></div>
+  <div id="pTxt" class="muted"></div>
+  <div class="form">
+    <input id="tIn" maxlength="200" placeholder="اكتب مهمة جديدة">
+    <select id="tPri"><option value="h">أولوية عالية</option><option value="m" selected>أولوية متوسطة</option><option value="l">أولوية منخفضة</option></select>
+    <button id="tBtn" class="btn ab">إضافة</button>
+  </div>
+  <div id="tList"></div>
+</section>
+
+<section class="view" id="v-notes">
+  <div class="bar"><button class="btn ghost" data-go="home">رجوع</button><h2>الملاحظات</h2></div>
+  <div class="split">
+    <div class="pane">
+      <input id="nQ" placeholder="ابحث في الملاحظات">
+      <div id="nList"></div>
+      <button id="nNew" class="btn">ملاحظة جديدة</button>
+    </div>
+    <div class="pane">
+      <input id="nTitle" maxlength="120" placeholder="العنوان">
+      <textarea id="nBody" placeholder="اكتب ملاحظتك هنا"></textarea>
+      <div>
+        <button id="nSave" class="btn ab">حفظ</button>
+        <button id="nDel" class="btn danger">حذف</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-calc">
+  <div class="bar"><button class="btn ghost" data-go="home">رجوع</button><h2>الحاسبة</h2></div>
+  <div class="calc">
+    <div id="cDisp" class="disp">0</div>
+    <div id="keys"></div>
+  </div>
+</section>
+
+<section class="view" id="v-cal">
+  <div class="bar"><button class="btn ghost" data-go="home">رجوع</button><h2>التقويم</h2></div>
+  <div class="cal-head"><button class="btn" data-act="caln">&rsaquo;</button><span id="calTitle"></span><button class="btn" data-act="calp">&lsaquo;</button></div>
+  <div class="wd" id="wdRow"></div>
+  <div class="cgrid" id="calGrid"></div>
+  <div class="pane">
+    <h3 id="selTitle" class="ac"></h3>
+    <div id="evList"></div>
+    <div class="form">
+      <input id="evT" maxlength="120" placeholder="عنوان الحدث">
+      <input id="evH" maxlength="5" placeholder="الوقت مثل 10:30">
+      <button id="evAdd" class="btn ab">إضافة حدث</button>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-settings">
+  <div class="bar"><button class="btn ghost" data-go="home">رجوع</button><h2>الإعدادات</h2></div>
+  <div class="pane">
+    <div class="setting"><label><input type="checkbox" id="sLight"> الوضع الفاتح</label></div>
+    <div class="setting">اللون المميز: <select id="sAccent"></select></div>
+    <div class="setting"><label><input type="checkbox" id="sH24"> الساعة 24 ساعة</label></div>
+    <div class="setting"><label><input type="checkbox" id="sCompact"> واجهة مضغوطة</label></div>
+    <div class="setting"><label><input type="checkbox" id="sVib"> اهتزاز خفيف عند النقر (إن كان الجهاز يدعمه)</label></div>
+    <div class="setting">
+      <p class="muted">نسخ احتياطي: انسخ النص التالي واحفظه، أو الصق نسخة سابقة ثم اضغط استيراد.</p>
+      <textarea id="xIO"></textarea>
+      <button id="exBtn" class="btn">تصدير</button>
+      <button id="imBtn" class="btn">استيراد</button>
+    </div>
+    <div class="setting"><button id="rstBtn" class="btn danger">إعادة ضبط الإعدادات</button></div>
+  </div>
+</section>
+
+<section class="view" id="v-about">
+  <div class="bar"><button class="btn ghost" data-go="home">رجوع</button><h2>عن ZERO</h2></div>
+  <div class="pane small">
+    <p>ZERO WEB OS بيئة عمل خفيفة تعمل من داخل المتصفح، مصممة لتعمل على الأجهزة القديمة.</p>
+    <p>كل البيانات تُحفظ على جهازك فقط، ولا يتم إرسال شيء إلى أي خادم.</p>
+  </div>
+</section>
+
+<section class="view" id="v-unsup">
+  <div class="bar"><button class="btn ghost" data-go="home">رجوع</button><h2 id="unsTitle"></h2></div>
+  <div class="pane"><p id="unsTxt"></p></div>
+</section>
+
+</main>
+<script src="app.js"></script>
+</body>
+</html>
